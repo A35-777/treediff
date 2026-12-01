@@ -4,9 +4,9 @@
 
 **Next-generation structural code intelligence and AST diff engine in Rust.**
 
-[![CI](https://github.com/A35-777/treediff/actions/workflows/ci.yml/badge.svg)](https://github.com/A35-777/treediff/actions/workflows/ci.yml)
-[![Release](https://github.com/A35-777/treediff/actions/workflows/release.yml/badge.svg)](https://github.com/A35-777/treediff/actions/workflows/release.yml)
-[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](LICENSE)
+[![CI](https://github.com/A35-777/treediff/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/A35-777/treediff/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/A35-777/treediff)](https://github.com/A35-777/treediff/releases/latest)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
 [Live Interactive Website](https://a35-777.github.io/treediff/) · [Architecture](docs/ARCHITECTURE.md) · [Algorithms](docs/ALGORITHMS.md) · [Benchmarks](benches/results/REPORT.md) · [Naming Audit](docs/NAMING_AND_BRAND.md)
 
@@ -122,4 +122,4 @@ All results were measured with [benches/runner.py](benches/runner.py) using Win3
 - [Contributing](CONTRIBUTING.md) · [Security Policy](SECURITY.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
 
 ## License
-Dual-licensed under [MIT OR Apache-2.0](LICENSE).
+Licensed under the [Apache License, Version 2.0](LICENSE).
