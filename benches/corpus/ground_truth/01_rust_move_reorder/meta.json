@@ -1,0 +1,9 @@
+{
+  "expected_moves": [
+    "parse_header"
+  ],
+  "expected_renames": [],
+  "ext": "rs",
+  "category": "ground_truth",
+  "name": "01_rust_move_reorder"
+}

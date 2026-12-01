@@ -1,0 +1,15 @@
+[package]
+name = "treediff-ffi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "C-ABI shared library bindings for Treediff (Python, C, Go, Node)"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+treediff-core = { path = "../treediff-core" }
+treediff-lang = { path = "../treediff-lang" }
+treediff-match = { path = "../treediff-match" }
+serde_json.workspace = true

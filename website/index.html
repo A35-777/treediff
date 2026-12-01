@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Treediff — Structural Code Intelligence &amp; AST Diff Engine</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span>treediff</span>
+        <span class="brand-badge">v0.1.0 · Rust + Tree-sitter</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#architecture">Architecture</a>
+        <a href="#explorer">Live Explorer</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#cli">CLI &amp; API</a>
+        <a href="#languages">Languages</a>
+        <a href="#roadmap">Roadmap</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <h1>Structural Code Intelligence.<br />Verified Lossless AST Diffing.</h1>
+        <p>
+          Treediff compares source code at the syntax-tree and symbol level using an arena-allocated CST,
+          dual exact/alpha Merkle fingerprints, $O(N \log N)$ adaptive monolith alignment, cross-file move detection,
+          and byte-for-byte verified edit scripts.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#benchmarks">View Measured Benchmarks</a>
+          <a class="btn" href="#explorer">Interactive Output Explorer</a>
+          <a class="btn" href="#cli">Git &amp; CLI Integration</a>
+        </div>
+        <div class="install-box">
+          $ cargo build --release --workspace &amp;&amp; GIT_EXTERNAL_DIFF=treediff git diff
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <div class="container">
+        <h2>Why Existing Tools Hit a Wall</h2>
+        <p class="section-lead">
+          Line-based diffs fracture on moved functions and renames. Earlier structural tools either lack move/rename
+          tracking (Difftastic Dijkstra alignment), fall back to line diffs on parse errors or &gt;10k-line files (Diffmantic),
+          or carry JVM startup and pointer-heavy AST memory overhead (GumTree).
+        </p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>1. Arena CST + Dual Merkle</h3>
+            <p>Contiguous <code>Vec&lt;AstNode&gt;</code> with 32-bit indices, single-buffer string interning, <code>exact_hash</code>, alpha-renamed <code>alpha_hash</code>, and 64-bit <code>sim_sketch</code>.</p>
+          </div>
+          <div class="card">
+            <h3>2. 5-Phase Hybrid Matching</h3>
+            <p>O(N) root/prefix pruning, height-ordered lazy Merkle top-down matching, context-scored duplicate disambiguation, LIS move detection, and O(N log N) LSH fallback for monoliths.</p>
+          </div>
+          <div class="card">
+            <h3>3. Error-Tolerant Recovery</h3>
+            <p>Never abandons a file on syntax errors. Preserves healthy sibling ASTs while recovering multi-line Tree-sitter <code>ERROR</code> spans into structured statement/brace trees.</p>
+          </div>
+          <div class="card">
+            <h3>4. Cross-File Intelligence</h3>
+            <p>Parallel directory and Git revision diffing via Rayon detects functions and classes relocated or renamed across files in a commit.</p>
+          </div>
+          <div class="card">
+            <h3>5. Verified Byte Reconstruction</h3>
+            <p>Every diff emits non-overlapping <code>TextEdit</code> operations verified by <code>apply(old, edits) == new</code> byte-for-byte.</p>
+          </div>
+          <div class="card">
+            <h3>6. Uncertainty &amp; Confidence</h3>
+            <p>Reports honest match confidence scores and explicit <code>AmbiguityRecord</code> entries when duplicate subtrees tie in context.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="explorer">
+      <div class="container">
+        <h2>Interactive Structural Output Explorer</h2>
+        <p class="section-lead">Explore real Treediff outputs across refactoring, move, rename, error recovery, and JSON schema v1.0 modes.</p>
+        <div class="tabs" id="demo-tabs"></div>
+        <div class="demo-split">
+          <div>
+            <div class="code-label">Left (Original)</div>
+            <pre id="demo-left"></pre>
+          </div>
+          <div>
+            <div class="code-label">Right (Modified)</div>
+            <pre id="demo-right"></pre>
+          </div>
+        </div>
+        <div style="margin-top: 14px;">
+          <div class="code-label">Treediff Output</div>
+          <pre id="demo-output"></pre>
+          <div class="badge-row" id="demo-badges"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="benchmarks">
+      <div class="container">
+        <h2>Reproducible Competitive Benchmarks</h2>
+        <p class="section-lead" id="bench-meta">
+          Loading measured results from <code>data/benchmarks.json</code>...
+        </p>
+        <div style="overflow-x: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Workload</th>
+                <th class="num">Size</th>
+                <th>Tool</th>
+                <th>Status</th>
+                <th class="num">p50 (ms)</th>
+                <th class="num">Peak RAM (MB)</th>
+                <th class="num">Moves</th>
+                <th class="num">Renames</th>
+                <th>Fallback</th>
+              </tr>
+            </thead>
+            <tbody id="bench-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="cli">
+      <div class="container">
+        <h2>CLI, Git &amp; Programmatic APIs</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Files &amp; Directories</h3>
+            <pre>treediff old.rs new.rs
+treediff dir_a/ dir_b/ --format summary
+treediff a.py b.py --format side-by-side --verify</pre>
+          </div>
+          <div class="card">
+            <h3>Git Revisions &amp; Driver</h3>
+            <pre>treediff --git HEAD~1 HEAD
+GIT_EXTERNAL_DIFF=treediff git diff
+treediff --batch pairs.jsonl</pre>
+          </div>
+          <div class="card">
+            <h3>Python FFI &amp; JSON v1.0</h3>
+            <pre>from treediff_py import TreediffEngine
+res = TreediffEngine().diff(old, new, "rust")
+assert res["stats"]["reconstruction_verified"]</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="languages">
+      <div class="container">
+        <h2>17 Native Languages + Structural Fallback</h2>
+        <p class="section-lead">All Tree-sitter parsers are compiled statically into the binary; unsupported formats use the delimiter/indentation structural fallback parser.</p>
+        <div class="lang-grid">
+          <span class="lang-chip">Rust</span><span class="lang-chip">Python</span><span class="lang-chip">JavaScript</span>
+          <span class="lang-chip">TypeScript</span><span class="lang-chip">TSX</span><span class="lang-chip">Go</span>
+          <span class="lang-chip">C</span><span class="lang-chip">C++</span><span class="lang-chip">Java</span>
+          <span class="lang-chip">JSON</span><span class="lang-chip">TOML</span><span class="lang-chip">YAML</span>
+          <span class="lang-chip">HTML</span><span class="lang-chip">CSS</span><span class="lang-chip">Bash</span>
+          <span class="lang-chip">Ruby</span><span class="lang-chip">Zig</span>
+          <span class="lang-chip">structural-fallback (SQL, Kotlin, Markdown, ...)</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="roadmap">
+      <div class="container">
+        <h2>Naming Note &amp; Roadmap</h2>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Registry Naming Audit</h3>
+            <p>Because <code>treediff</code> is already claimed on crates.io (<code>Byron/treediff-rs</code>) and npm, public registry release is prepared under collision-free <code>treediff-engine</code> / <code>dendrodiff</code>.</p>
+          </div>
+          <div class="card">
+            <h3>v0.2.0 Planned</h3>
+            <p>3-way structural merge driver, C#/PHP/Kotlin/SQL Tree-sitter grammars, WebAssembly target, and HyperAST commit-DAG caching.</p>
+          </div>
+          <div class="card">
+            <h3>Security Guarantees</h3>
+            <p>Never executes analyzed code. Bounded AST depth (1024), bounded file size (16 MiB), symlink-safe directory traversal, and binary NUL rejection.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      Treediff · Dual-licensed MIT OR Apache-2.0 · All benchmark figures generated by <code>benches/runner.py</code> on real hardware.
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

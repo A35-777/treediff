@@ -1,0 +1,15 @@
+[package]
+name = "treediff-repo"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Parallel multi-file, directory, Git revision, and cross-file refactoring analysis"
+
+[dependencies]
+treediff-core = { path = "../treediff-core" }
+treediff-lang = { path = "../treediff-lang" }
+treediff-match = { path = "../treediff-match" }
+ignore.workspace = true
+rayon.workspace = true
+serde.workspace = true
+thiserror.workspace = true

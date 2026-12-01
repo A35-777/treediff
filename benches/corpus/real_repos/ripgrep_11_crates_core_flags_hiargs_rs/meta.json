@@ -1,0 +1,8 @@
+{
+  "repo": "https://github.com/BurntSushi/ripgrep.git",
+  "commit": "f831189dc54701fe93dd8764de2c28723e744293",
+  "file": "crates/core/flags/hiargs.rs",
+  "ext": "rs",
+  "category": "real_repos",
+  "name": "ripgrep_11_crates_core_flags_hiargs_rs"
+}

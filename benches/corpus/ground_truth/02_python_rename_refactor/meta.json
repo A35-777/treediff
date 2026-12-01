@@ -1,0 +1,20 @@
+{
+  "expected_moves": [],
+  "expected_renames": [
+    [
+      "compute_discount",
+      "calculate_rebate"
+    ],
+    [
+      "subtotal",
+      "gross_amount"
+    ],
+    [
+      "promo_rate",
+      "coupon_ratio"
+    ]
+  ],
+  "ext": "py",
+  "category": "ground_truth",
+  "name": "02_python_rename_refactor"
+}

@@ -1,0 +1,8 @@
+{
+  "repo": "https://github.com/BurntSushi/ripgrep.git",
+  "commit": "9c49a258944543082630246983b373525bb9f851",
+  "file": "crates/printer/src/util.rs",
+  "ext": "rs",
+  "category": "real_repos",
+  "name": "ripgrep_6_crates_printer_src_util_rs"
+}

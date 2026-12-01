@@ -1,0 +1,11 @@
+[package]
+name = "treediff-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Arena-allocated CST/AST, dual Merkle hashing, and lossless edit script core for Treediff"
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+xxhash-rust.workspace = true

@@ -1,0 +1,13 @@
+[package]
+name = "treediff-match"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Adaptive 5-phase hybrid AST matching, move/rename/refactoring detection, and lossless patch synthesis"
+
+[dependencies]
+treediff-core = { path = "../treediff-core" }
+similar.workspace = true
+
+[dev-dependencies]
+treediff-lang = { path = "../treediff-lang" }

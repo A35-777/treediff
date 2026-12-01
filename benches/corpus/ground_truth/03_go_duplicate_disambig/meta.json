@@ -1,0 +1,8 @@
+{
+  "expected_moves": [],
+  "expected_renames": [],
+  "changed_fn": "CheckAdmin",
+  "ext": "go",
+  "category": "ground_truth",
+  "name": "03_go_duplicate_disambig"
+}

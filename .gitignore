@@ -1,0 +1,23 @@
+# Build artifacts
+/target/
+**/*.rs.bk
+*.pdb
+*.exe
+*.dll
+*.so
+*.dylib
+*.a
+
+# Python / Node / Local caches
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Benchmark downloaded corpora or tool binaries (if placed locally)
+benches/tools/
+benches/repos/
+*.tmp
+*.log

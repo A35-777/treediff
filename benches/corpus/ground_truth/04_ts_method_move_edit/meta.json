@@ -1,0 +1,9 @@
+{
+  "expected_moves": [
+    "enqueue"
+  ],
+  "expected_renames": [],
+  "ext": "ts",
+  "category": "ground_truth",
+  "name": "04_ts_method_move_edit"
+}

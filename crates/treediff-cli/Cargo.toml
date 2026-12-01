@@ -1,0 +1,22 @@
+[package]
+name = "treediff-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Command-line structural code intelligence and AST diff tool"
+
+[[bin]]
+name = "treediff"
+path = "src/main.rs"
+
+[dependencies]
+treediff-core = { path = "../treediff-core" }
+treediff-lang = { path = "../treediff-lang" }
+treediff-match = { path = "../treediff-match" }
+treediff-repo = { path = "../treediff-repo" }
+treediff-render = { path = "../treediff-render" }
+anyhow.workspace = true
+clap.workspace = true
+rayon.workspace = true
+serde.workspace = true
+serde_json.workspace = true
