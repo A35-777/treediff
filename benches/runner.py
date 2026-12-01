@@ -32,34 +32,48 @@ ROOT = Path(__file__).resolve().parents[1]
 CORPUS_DIR = ROOT / "benches" / "corpus"
 RESULTS_DIR = ROOT / "benches" / "results"
 
+def _resolve_bin(env_var: str, fallback: str, cmd_name: str) -> Path:
+    if os.environ.get(env_var):
+        return Path(os.environ[env_var])
+    import shutil
+    found = shutil.which(cmd_name)
+    if found:
+        return Path(found)
+    return Path(fallback)
+
+
 TOOLS = {
     "treediff": {
-        "bin": ROOT / "target" / "release" / "treediff.exe",
+        "bin": ROOT / "target" / "release" / ("treediff.exe" if sys.platform == "win32" else "treediff"),
         "args": lambda l, r: [str(l), str(r), "--format", "json", "--verify"],
         "env": {},
     },
     "difftastic": {
-        "bin": Path(r"D:\treediff-bench\tools\difftastic\difft.exe"),
+        "bin": _resolve_bin("DIFFT_BIN", r"D:\treediff-bench\tools\difftastic\difft.exe", "difft"),
         "args": lambda l, r: ["--color=never", "--display=inline", str(l), str(r)],
         "env": {},
     },
     "diffmantic": {
-        "bin": Path(r"D:\treediff-bench\tools\diffmantic\diffm.exe"),
+        "bin": _resolve_bin("DIFFM_BIN", r"D:\treediff-bench\tools\diffmantic\diffm.exe", "diffm"),
         "args": lambda l, r: ["--no-pager", "--color=never", "-f", "json", str(l), str(r)],
         "env": {"DIFFM_NO_PAGER": "1"},
     },
     "diffsitter": {
-        "bin": Path(r"D:\treediff-bench\tools\diffsitter\diffsitter.exe"),
+        "bin": _resolve_bin("DIFFSITTER_BIN", r"D:\treediff-bench\tools\diffsitter\diffsitter.exe", "diffsitter"),
         "args": lambda l, r: ["--color=off", "-n", str(l), str(r)],
         "env": {},
     },
     "gumtree": {
-        "bin": Path(r"D:\treediff-bench\tools\gumtree\gumtree-4.1.0\bin\gumtree.bat"),
+        "bin": _resolve_bin("GUMTREE_BIN", r"D:\treediff-bench\tools\gumtree\gumtree-4.1.0\bin\gumtree.bat", "gumtree"),
         "args": lambda l, r: ["textdiff", str(l), str(r)],
-        "env": {
-            "JAVA_HOME": r"D:\toolchains\jre21",
-            "PATH": r"D:\toolchains\jre21\bin;" + os.environ.get("PATH", ""),
-        },
+        "env": (
+            {
+                "JAVA_HOME": os.environ.get("JAVA_HOME", r"D:\toolchains\jre21"),
+                "PATH": os.environ.get("JAVA_HOME", r"D:\toolchains\jre21") + r"\bin;" + os.environ.get("PATH", ""),
+            }
+            if Path(r"D:\toolchains\jre21").exists()
+            else {}
+        ),
     },
 }
 

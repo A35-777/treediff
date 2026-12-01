@@ -25,7 +25,11 @@ jobs:
         run: cargo fmt --all -- --check
       - name: Run Clippy
         run: cargo clippy --workspace --all-targets -- -D warnings
-      - name: Run tests
+      - name: Run workspace tests
         run: cargo test --workspace
-      - name: Build release
+      - name: Build release binaries
         run: cargo build --release --workspace
+      - name: Verify Python FFI bindings (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          PYTHONPATH=bindings/python python3 bindings/python/test_python_ffi.py
