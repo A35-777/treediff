@@ -8,7 +8,7 @@
 [![Release](https://img.shields.io/github/v/release/A35-777/treediff)](https://github.com/A35-777/treediff/releases/latest)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-[Live Interactive Website](https://a35-777.github.io/treediff/) · [Architecture](docs/ARCHITECTURE.md) · [Algorithms](docs/ALGORITHMS.md) · [Benchmarks](benches/results/REPORT.md) · [Naming Audit](docs/NAMING_AND_BRAND.md)
+[Live Interactive Website (Cloudflare Pages)](https://treediff.pages.dev/) · [Architecture](docs/ARCHITECTURE.md) · [Algorithms](docs/ALGORITHMS.md) · [Benchmarks](benches/results/REPORT.md) · [Naming Audit](docs/NAMING_AND_BRAND.md)
 
 </div>
 
